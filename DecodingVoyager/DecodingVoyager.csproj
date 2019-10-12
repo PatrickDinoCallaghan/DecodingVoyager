@@ -31,12 +31,16 @@
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="NAudio" Version="1.9.0" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BitmapWriter.cs" />
+    <Compile Include="Decoder.cs" />
     <Compile Include="Recording.cs" />
+    <Compile Include="Scan.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
