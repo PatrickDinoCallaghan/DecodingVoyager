@@ -48,9 +48,3 @@ All of this still makes quite a few assumptions, obviously. We're hoping converg
 
 **The interesting thing, though, is that none of the mathematical relationships we've used to reconstruct the images are particularly human.** They exist within the data itself, regardless of who or what is observing it. Instead of relying on them understanding what we're trying to tell them we can hope the process of decoding the information might gradually give them the context required to interpret what we are communicating.
 
----
-
-<p align="center">
-  <a href="DecodingVoyager/data/README.md">Run the decoder</a>
-  &nbsp;·&nbsp; C# &nbsp;·&nbsp; .NET 9.0 &nbsp;·&nbsp; NAudio 3.4.0
-</p>
