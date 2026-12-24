@@ -1,13 +1,23 @@
+
+In 1977, NASA launched Voyager 1 and Voyager 2 to explore the outer Solar System. On the off chance that an alien civilisation might one day intercept either of these spacecraft, a gold-plated copper record was included with each, containing music, spoken greetings, the general sounds of life on Earth and a series of images encoded as audio signals.
+
+The hope was that this information might serve as a sort of introduction to any intelligent life that happened to come across it. Our way of saying hello, we're here (or at least we were here), and here's a little bit about ourselves.
+
+Engraved on the protective cover of the record was a visual guide explaining how to play it and decode the images, using what were intended to be universal points of reference. 
+
+This project was a fun little weekend experiment to see whether, assuming the instructions on the cover weren't particularly helpful to an alien civilisation, we could reconstruct the images ourselves.
+
+<p align="center">
+  <a href="docs/voyager-disc.jpg"><img src="docs/voyager-disc.jpg" width="47%" alt="The Voyager Golden Record, labelled The Sounds of Earth"></a>
+  <a href="docs/voyager-instructions.jpg"><img src="docs/voyager-instructions.jpg" width="47%" alt="The engraved cover showing how to play the record and reconstruct its pictures"></a>
+  <br>
+  <em>The Golden Record and the instructions engraved on its cover. Images courtesy of NASA/JPL.</em>
+  <br>
+  <a href="https://science.nasa.gov/mission/voyager/golden-record-cover/">NASA’s guide to the diagrams</a>
+</p>
+
+
 <h1 align="center">Decoding Voyager</h1>
-
-<p align="center">
-  <a href="https://github.com/PatrickDinoCallaghan">Patrick Dino Callaghan</a>
-  &nbsp;·&nbsp; Built over the weekend of 12–13 October 2019
-</p>
-
-<p align="center">
-  <img src="docs/golden-record-cover.jpg" width="733" alt="The Voyager Golden Record cover and a line drawing of its engraved instructions">
-</p>
 
 I don't think the Golden Record "cover diagram" would necessarily be that helpful to an alien civilisation. The hyperfine transition of a hydrogen atom being used as a universal unit of measurement, for example. I understand the logic, hydrogen being the most abundant element in the universe and all that, but it just seems like quite a leap to expect another civilisation to recognise what we're trying to communicate through that diagram.
 
@@ -53,19 +63,9 @@ By identifying these interruptions and looking at where the similarities between
 
 At this point, we have enough information to construct a two-dimensional grid; our images. We can then experiment with interpreting the amplitude of the waveform as pixel shade, essentially turning the waveform into a grid of pixels and displaying the resulting image.
 
-<p align="center">
-  <a href="docs/calibration.png"><img src="docs/calibration.png" width="32%" alt="Left channel, frame 1. Calibration circle"></a>
-  <a href="docs/pulsar-map.png"><img src="docs/pulsar-map.png" width="32%" alt="Left channel, frame 2. Galaxy and pulsar map"></a>
-  <a href="docs/mathematics.png"><img src="docs/mathematics.png" width="32%" alt="Left channel, frame 3. Mathematical notation"></a>
-</p>
-
 All of this still makes quite a few assumptions, obviously. We're hoping convergent evolution does a lot of the heavy lifting here. They would need some means of perceiving or interpreting spatial information, and presumably some form of technology that allows them to experiment with and analyse signals in a similar way to us.
+
+And, much to my delight, it actually worked! If you fancy having a go yourself, open the solution in Visual Studio and hit F5. Once the application has finished analysing the recording, you can flick through the images it's managed to reconstruct from both channels. The first image you should encounter is a rather unremarkable circle. Which, if you have another look at the cover diagram, should look somewhat familiar!
 
 **The interesting thing, though, is that none of the mathematical relationships we've used to reconstruct the images are particularly human.** They exist within the data itself, regardless of who or what is observing it. Instead of relying on them understanding what we're trying to tell them we can hope the process of decoding the information might gradually give them the context required to interpret what we are communicating.
 
----
-
-<p align="center">
-  <a href="DecodingVoyager/data/README.md">Run the decoder</a>
-  &nbsp;·&nbsp; C# &nbsp;·&nbsp; .NET 9.0 &nbsp;·&nbsp; NAudio 3.4.0
-</p>
