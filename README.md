@@ -46,5 +46,7 @@ At this point, we have enough information to construct a two-dimensional grid; o
 
 All of this still makes quite a few assumptions, obviously. We're hoping convergent evolution does a lot of the heavy lifting here. They would need some means of perceiving or interpreting spatial information, and presumably some form of technology that allows them to experiment with and analyse signals in a similar way to us.
 
+And, much to my delight, it actually worked! If you fancy having a go yourself, open the solution in Visual Studio and hit F5. Once the application has finished analysing the recording, you can flick through the images it's managed to reconstruct from both channels. The first image you should encounter is a rather unremarkable circle. Which, if you have another look at the cover diagram, should look somewhat familiar!
+
 **The interesting thing, though, is that none of the mathematical relationships we've used to reconstruct the images are particularly human.** They exist within the data itself, regardless of who or what is observing it. Instead of relying on them understanding what we're trying to tell them we can hope the process of decoding the information might gradually give them the context required to interpret what we are communicating.
 
