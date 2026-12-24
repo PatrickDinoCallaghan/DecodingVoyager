@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Drawing.Imaging;
-using System.IO;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+﻿using System.Drawing.Imaging;
 
 namespace DecodingVoyager
 {
@@ -13,21 +7,9 @@ namespace DecodingVoyager
         private int sampleRate;
         private string imageName = "";
 
-        private sealed class Channel
-        {
-            public string Name { get; }
-            public short[] Samples { get; }
-            public Scan Layout { get; }
+        private sealed record Channel(string Name, short[] Samples, Scan Layout);
 
-            public Channel(string name, short[] samples, Scan layout)
-            {
-                Name = name;
-                Samples = samples;
-                Layout = layout;
-            }
-        }
-
-        private Channel Current => channel_comboBox.SelectedItem as Channel;
+        private Channel? Current => channel_comboBox.SelectedItem as Channel;
 
         public Form1()
         {
@@ -35,7 +17,7 @@ namespace DecodingVoyager
             channel_comboBox.DisplayMember = nameof(Channel.Name);
         }
 
-        private async void LoadRecording(object sender, EventArgs e)
+        private async void LoadRecording(object? sender, EventArgs e)
         {
             Status_label.Text = "Looking for repeating scan lines...";
             UseWaitCursor = true;
@@ -107,7 +89,7 @@ namespace DecodingVoyager
             }
         }
 
-        private void channel_comboBox_SelectedIndexChanged(object sender, EventArgs e)
+        private void channel_comboBox_SelectedIndexChanged(object? sender, EventArgs e)
         {
             Selections_listBox.Items.Clear();
             var channel = Current;
@@ -130,7 +112,7 @@ namespace DecodingVoyager
             Selections_listBox.SelectedIndex = 0;
         }
 
-        private void Selections_SelectedIndexChanged(object sender, EventArgs e)
+        private void Selections_SelectedIndexChanged(object? sender, EventArgs e)
         {
             var channel = Current;
             int index = Selections_listBox.SelectedIndex;
@@ -144,17 +126,17 @@ namespace DecodingVoyager
             Decode();
         }
 
-        private void autoAlign_checkBox_CheckedChanged(object sender, EventArgs e)
+        private void autoAlign_checkBox_CheckedChanged(object? sender, EventArgs e)
         {
             yoffset_numericUpDown.Enabled = !autoAlign_checkBox.Checked;
         }
 
-        private void rawHeight_checkBox_CheckedChanged(object sender, EventArgs e)
+        private void rawHeight_checkBox_CheckedChanged(object? sender, EventArgs e)
         {
             Decode();
         }
 
-        private void Decode_btn_Click(object sender, EventArgs e)
+        private void Decode_btn_Click(object? sender, EventArgs e)
         {
             Decode();
         }
@@ -178,7 +160,7 @@ namespace DecodingVoyager
                     Selections_listBox.ClearSelected();
                 }
 
-                int? y = autoAlign_checkBox.Checked ? (int?)null : (int)yoffset_numericUpDown.Value;
+                int? y = autoAlign_checkBox.Checked ? null : (int)yoffset_numericUpDown.Value;
                 var frame = Decoder.Decode(channel.Samples, channel.Layout, start, y, rawHeight_checkBox.Checked);
                 yoffset_numericUpDown.Value = frame.YOffset;
                 ShowImage(BitmapWriter.Create(frame));
@@ -193,7 +175,7 @@ namespace DecodingVoyager
             }
         }
 
-        private void ShowImage(Bitmap image)
+        private void ShowImage(Bitmap? image)
         {
             var previous = preview_pictureBox.Image;
             preview_pictureBox.Image = image;
@@ -201,7 +183,7 @@ namespace DecodingVoyager
             Save_btn.Enabled = image != null;
         }
 
-        private void Save_btn_Click(object sender, EventArgs e)
+        private void Save_btn_Click(object? sender, EventArgs e)
         {
             var image = preview_pictureBox.Image;
 
@@ -217,10 +199,8 @@ namespace DecodingVoyager
                 Directory.CreateDirectory(folder);
                 string path = Path.Combine(folder, imageName);
 
-                using (var file = new FileStream(path, FileMode.CreateNew))
-                {
-                    image.Save(file, ImageFormat.Png);
-                }
+                using var file = new FileStream(path, FileMode.CreateNew);
+                image.Save(file, ImageFormat.Png);
                 Status_label.Text = $"Saved {path}";
             }
             catch (Exception ex)
@@ -229,7 +209,7 @@ namespace DecodingVoyager
             }
         }
 
-        private void Form1_FormClosed(object sender, FormClosedEventArgs e)
+        private void Form1_FormClosed(object? sender, FormClosedEventArgs e)
         {
             ShowImage(null);
         }

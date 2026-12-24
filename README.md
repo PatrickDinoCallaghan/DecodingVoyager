@@ -67,5 +67,5 @@ All of this still makes quite a few assumptions, obviously. We're hoping converg
 
 <p align="center">
   <a href="DecodingVoyager/data/README.md">Run the decoder</a>
-  &nbsp;·&nbsp; C# &nbsp;·&nbsp; .NET Framework 4.8 &nbsp;·&nbsp; NAudio 1.9.0
+  &nbsp;·&nbsp; C# &nbsp;·&nbsp; .NET 9.0 &nbsp;·&nbsp; NAudio 3.4.0
 </p>

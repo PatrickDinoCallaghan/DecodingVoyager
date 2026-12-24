@@ -1,6 +1,6 @@
 # Keep source file line endings on every checkout.
 *.cs -text
 *.csproj -text
-*.sln -text
+*.slnx -text
 *.config -text
 *.resx -text
