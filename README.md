@@ -53,12 +53,6 @@ By identifying these interruptions and looking at where the similarities between
 
 At this point, we have enough information to construct a two-dimensional grid; our images. We can then experiment with interpreting the amplitude of the waveform as pixel shade, essentially turning the waveform into a grid of pixels and displaying the resulting image.
 
-<p align="center">
-  <a href="docs/calibration.png"><img src="docs/calibration.png" width="32%" alt="Left channel, frame 1. Calibration circle"></a>
-  <a href="docs/pulsar-map.png"><img src="docs/pulsar-map.png" width="32%" alt="Left channel, frame 2. Galaxy and pulsar map"></a>
-  <a href="docs/mathematics.png"><img src="docs/mathematics.png" width="32%" alt="Left channel, frame 3. Mathematical notation"></a>
-</p>
-
 All of this still makes quite a few assumptions, obviously. We're hoping convergent evolution does a lot of the heavy lifting here. They would need some means of perceiving or interpreting spatial information, and presumably some form of technology that allows them to experiment with and analyse signals in a similar way to us.
 
 **The interesting thing, though, is that none of the mathematical relationships we've used to reconstruct the images are particularly human.** They exist within the data itself, regardless of who or what is observing it. Instead of relying on them understanding what we're trying to tell them we can hope the process of decoding the information might gradually give them the context required to interpret what we are communicating.
