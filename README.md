@@ -1,3 +1,4 @@
+<h1 align="center">Decoding Voyager</h1>
 
 In 1977, NASA launched Voyager 1 and Voyager 2 to explore the outer Solar System. On the off chance that an alien civilisation might one day intercept either of these spacecraft, a gold-plated copper record was included with each, containing music, spoken greetings, the general sounds of life on Earth and a series of images encoded as audio signals.
 
@@ -16,8 +17,6 @@ This project was a fun little weekend experiment to see whether, assuming the in
   <a href="https://science.nasa.gov/mission/voyager/golden-record-cover/">NASA’s guide to the diagrams</a>
 </p>
 
-
-<h1 align="center">Decoding Voyager</h1>
 
 I don't think the Golden Record "cover diagram" would necessarily be that helpful to an alien civilisation. The hyperfine transition of a hydrogen atom being used as a universal unit of measurement, for example. I understand the logic, hydrogen being the most abundant element in the universe and all that, but it just seems like quite a leap to expect another civilisation to recognise what we're trying to communicate through that diagram.
 
