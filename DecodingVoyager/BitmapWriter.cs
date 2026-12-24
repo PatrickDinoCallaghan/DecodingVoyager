@@ -3,8 +3,6 @@ using System.Runtime.InteropServices;
 
 namespace DecodingVoyager
 {
-
-
     internal static class BitmapWriter
     {
         public static Bitmap Create(Frame frame)

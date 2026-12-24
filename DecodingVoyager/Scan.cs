@@ -14,7 +14,7 @@ internal sealed record Scan(int[] Starts, int LineLength, int Width)
     // Average autocorrelation across the recording so no one picture dominates.
     private static (int Repeat, int Line) FindRepetition(short[] samples)
     {
-        static const int window = 8192;
+        const int window = 8192;
 
         var correlation = new double[window / 3];
         int step = Math.Max(window, samples.Length / 64);
@@ -43,12 +43,18 @@ internal sealed record Scan(int[] Starts, int LineLength, int Width)
         var peaks = Enumerable.Range(2, correlation.Length - 3)
             .Where(i => correlation[i] > correlation[i - 1] && correlation[i] >= correlation[i + 1])
             .ToArray();
+
+
         int repeat = peaks.Length == 0 ? 0 : peaks.MaxBy(i => correlation[i]);
+
         if (count == 0 || correlation[repeat] < 0.25 * count)
+        {
             throw new InvalidDataException("No strong repeating pattern found.");
+        }
 
         int first = peaks.First(i => correlation[i] >= 0.75 * correlation[repeat]);
         int lines = (int)Math.Round((double)repeat / first);
+
         return (repeat, (int)Math.Round((double)repeat / lines));
     }
 
@@ -58,10 +64,13 @@ internal sealed record Scan(int[] Starts, int LineLength, int Width)
         var breaks = new List<(int End, int Length)>();
         int length = 0;
         int window = 3 * line + repeat;
+
         for (int i = 0; i <= samples.Length - window; i += line)
         {
             if (Dot(samples.AsSpan(i, window), repeat) < 0)
+            {
                 length++;
+            }
             else if (length > 0)
             {
                 breaks.Add((i + line + repeat / 2, length));
@@ -71,8 +80,11 @@ internal sealed record Scan(int[] Starts, int LineLength, int Width)
 
         int longest = breaks.Select(b => b.Length).DefaultIfEmpty().Max();
         var starts = breaks.Where(b => b.Length >= 0.75 * longest).Select(b => b.End).ToArray();
+
         if (starts.Length < 2)
+        {
             throw new InvalidDataException("Too few repeated breaks to estimate picture width.");
+        }
         return starts;
     }
 
@@ -83,10 +95,14 @@ internal sealed record Scan(int[] Starts, int LineLength, int Width)
         const int span = 16;
         int gap = starts.Zip(starts.Skip(1), (a, b) => b - a).Min();
         int columns = gap / line - 1;
+
         if (columns <= 2 * span)
+        {
             throw new InvalidDataException("Repeats are too short to form a picture.");
+        }
 
         var sums = new double[columns + 1];
+
         foreach (int start in starts)
         {
             if (start > samples.Length - gap) break;
@@ -98,20 +114,21 @@ internal sealed record Scan(int[] Starts, int LineLength, int Width)
             }
         }
 
-        // Prefix sums let us compare equal spans on both sides of each candidate edge.
         for (int i = 1; i < sums.Length; i++)
+        {
             sums[i] += sums[i - 1];
+        }
 
-        return Enumerable.Range(span, columns - 2 * span + 1)
-            .MaxBy(x => 2 * sums[x] - sums[x - span] - sums[x + span]);
+        return Enumerable.Range(span, columns - 2 * span + 1).MaxBy(x => 2 * sums[x] - sums[x - span] - sums[x + span]);
     }
 
-    // Compare a window with a delayed copy of itself. A lag of zero gives its energy.
     public static long Dot(ReadOnlySpan<short> samples, int lag, int stride = 1)
     {
         long sum = 0;
         for (int i = 0; i < samples.Length - lag; i += stride)
+        {
             sum += (long)samples[i] * samples[i + lag];
+        }
         return sum;
     }
 }
