@@ -1,14 +1,5 @@
 <h1 align="center">Decoding Voyager</h1>
 
-<p align="center">
-  <a href="https://github.com/PatrickDinoCallaghan">Patrick Dino Callaghan</a>
-  &nbsp;·&nbsp; Built over the weekend of 12–13 October 2019
-</p>
-
-<p align="center">
-  <img src="docs/golden-record-cover.jpg" width="733" alt="The Voyager Golden Record cover and a line drawing of its engraved instructions">
-</p>
-
 I don't think the Golden Record "cover diagram" would necessarily be that helpful to an alien civilisation. The hyperfine transition of a hydrogen atom being used as a universal unit of measurement, for example. I understand the logic, hydrogen being the most abundant element in the universe and all that, but it just seems like quite a leap to expect another civilisation to recognise what we're trying to communicate through that diagram.
 
 **What I do think is more plausible is that they would work it out through experimentation.**
