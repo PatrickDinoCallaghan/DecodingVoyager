@@ -1,3 +1,22 @@
+
+In 1977, NASA launched Voyager 1 and Voyager 2 to explore the outer Solar System. On the off chance that an alien civilisation might one day intercept either of these spacecraft, a gold-plated copper record was included with each, containing music, spoken greetings, the general sounds of life on Earth and a series of images encoded as audio signals.
+
+The hope was that this information might serve as a sort of introduction to any intelligent life that happened to come across it. Our way of saying hello, we're here (or at least we were here), and here's a little bit about ourselves.
+
+Engraved on the protective cover of the record was a visual guide explaining how to play it and decode the images, using what were intended to be universal points of reference. 
+
+This project was a fun little weekend experiment to see whether, assuming the instructions on the cover weren't particularly helpful to an alien civilisation, we could reconstruct the images ourselves.
+
+<p align="center">
+  <a href="docs/voyager-disc.jpg"><img src="docs/voyager-disc.jpg" width="47%" alt="The Voyager Golden Record, labelled The Sounds of Earth"></a>
+  <a href="docs/voyager-instructions.jpg"><img src="docs/voyager-instructions.jpg" width="47%" alt="The engraved cover showing how to play the record and reconstruct its pictures"></a>
+  <br>
+  <em>The Golden Record and the instructions engraved on its cover. Images courtesy of NASA/JPL.</em>
+  <br>
+  <a href="https://science.nasa.gov/mission/voyager/golden-record-cover/">NASA’s guide to the diagrams</a>
+</p>
+
+
 <h1 align="center">Decoding Voyager</h1>
 
 I don't think the Golden Record "cover diagram" would necessarily be that helpful to an alien civilisation. The hyperfine transition of a hydrogen atom being used as a universal unit of measurement, for example. I understand the logic, hydrogen being the most abundant element in the universe and all that, but it just seems like quite a leap to expect another civilisation to recognise what we're trying to communicate through that diagram.
